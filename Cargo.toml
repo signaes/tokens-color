@@ -1,6 +1,6 @@
 [package]
 name = "tokens-color"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99.1"
 description = "Colour values for design tokens: parse, normalise and compare, with no dependency on any renderer."
@@ -9,5 +9,8 @@ license = "MIT"
 repository = "https://forgejo.quiescente.com/Quiescente/tokens-color"
 keywords = ["design-tokens", "css"]
 categories = ["parsing"]
+
+[workspace]
+resolver = "3"
 
 [dependencies]

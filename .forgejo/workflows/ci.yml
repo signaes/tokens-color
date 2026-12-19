@@ -1,0 +1,25 @@
+name: ci
+
+# The gate is the same one a human runs: ./scripts/check.sh.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+            | sh -s -- -y --profile minimal --default-toolchain 1.99.1
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          "$HOME/.cargo/bin/rustup" component add rustfmt clippy llvm-tools-preview
+          "$HOME/.cargo/bin/cargo" install cargo-llvm-cov --locked
+          "$HOME/.cargo/bin/rustc" --version
+
+      - name: Gate
+        run: ./scripts/check.sh
