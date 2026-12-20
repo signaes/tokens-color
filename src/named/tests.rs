@@ -26,8 +26,12 @@ fn table_has_all_148_css_names_in_order() {
 #[test]
 fn every_name_resolves_to_its_channels() {
     for &(name, rgb) in &NAMED {
-        assert_eq!(named_rgb(name), Some(rgb), "{name}");
-        assert_eq!(named_rgb(&name.to_ascii_uppercase()), Some(rgb), "{name}");
+        assert_eq!(named_rgb(name), Some(parsed(name)), "{name}");
+        assert_eq!(
+            named_rgb(&name.to_ascii_uppercase()),
+            Some(parsed(name)),
+            "{name}"
+        );
         assert_eq!(
             parsed(name).channels(),
             [rgb.0, rgb.1, rgb.2, 255],

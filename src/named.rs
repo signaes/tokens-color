@@ -4,6 +4,8 @@
 //! Lifted from `mrk-css`'s colour model, which stays the owner of the wide-gamut
 //! forms (oklab, oklch, color()). Here it is only the sRGB name table.
 
+use crate::Color;
+
 const NAMED: [(&str, (u8, u8, u8)); 148] = [
     ("aliceblue", (240, 248, 255)),
     ("antiquewhite", (250, 235, 215)),
@@ -155,18 +157,19 @@ const NAMED: [(&str, (u8, u8, u8)); 148] = [
     ("yellowgreen", (154, 205, 50)),
 ];
 
-/// The sRGB channels for a CSS colour name, case-insensitive.
+/// The opaque sRGB colour for a CSS colour name, case-insensitive.
 ///
-/// Kept as a channel tuple for consumers such as `mrk-css` that look up names
-/// directly; use [`crate::Color::parse`] when a [`crate::Color`] is wanted.
-pub fn named_rgb(name: &str) -> Option<(u8, u8, u8)> {
+/// Exposed for consumers such as `mrk-css` that look up names directly;
+/// [`crate::Color::parse`] handles names as part of its full grammar.
+pub fn named_rgb(name: &str) -> Option<Color> {
     let lower = name.to_ascii_lowercase();
     named_rgb_lower(&lower)
 }
 
-pub(crate) fn named_rgb_lower(name: &str) -> Option<(u8, u8, u8)> {
+pub(crate) fn named_rgb_lower(name: &str) -> Option<Color> {
     let index = NAMED.binary_search_by(|&(entry, _)| entry.cmp(name)).ok()?;
-    Some(NAMED[index].1)
+    let (r, g, b) = NAMED[index].1;
+    Some(Color::new(r, g, b))
 }
 
 #[cfg(test)]

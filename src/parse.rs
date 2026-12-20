@@ -22,9 +22,7 @@ pub(crate) fn parse_color(input: &str) -> Result<Color, ParseError> {
         return parse_function(&lower);
     }
 
-    named_rgb_lower(&lower)
-        .map(|(r, g, b)| Color::new(r, g, b))
-        .ok_or_else(|| ParseError::UnknownName(text.into()))
+    named_rgb_lower(&lower).ok_or_else(|| ParseError::UnknownName(text.into()))
 }
 
 fn is_function(text: &str) -> bool {
