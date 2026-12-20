@@ -1,6 +1,6 @@
 [package]
 name = "tokens-color"
-version = "0.1.2"
+version = "0.1.4"
 edition = "2024"
 rust-version = "1.99.1"
 description = "Colour values for design tokens: parse, normalise and compare, with no dependency on any renderer."
