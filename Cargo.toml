@@ -6,7 +6,7 @@ rust-version = "1.99.1"
 description = "Colour values for design tokens: parse, normalise and compare, with no dependency on any renderer."
 authors = ["Thiago Oliveira <thiago@quiescente.com>"]
 license = "MIT"
-repository = "https://forgejo.quiescente.com/Quiescente/tokens-color"
+repository = "https://github.com/signaes/tokens-color"
 keywords = ["design-tokens", "css"]
 categories = ["parsing"]
 
