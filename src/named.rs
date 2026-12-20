@@ -161,6 +161,14 @@ const NAMED: [(&str, (u8, u8, u8)); 148] = [
 ///
 /// Exposed for consumers such as `mrk-css` that look up names directly;
 /// [`crate::Color::parse`] handles names as part of its full grammar.
+///
+/// ```
+/// use tokens_color::{Color, named_rgb};
+///
+/// assert_eq!(named_rgb("Gray"), Some(Color::new(128, 128, 128)));
+/// assert_eq!(named_rgb("gray"), named_rgb("grey"));
+/// assert_eq!(named_rgb("transparent"), None);
+/// ```
 pub fn named_rgb(name: &str) -> Option<Color> {
     let lower = name.to_ascii_lowercase();
     named_rgb_lower(&lower)
